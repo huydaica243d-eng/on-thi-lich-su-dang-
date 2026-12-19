@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Thi trắc nghiệm Lịch sử Đảng</title>
+<meta name="claude:search" content="Ứng dụng thi trắc nghiệm môn Lịch sử Đảng Cộng sản Việt Nam, gồm chương mở đầu và chương 1 đến 3. Người dùng chọn chương, làm bài, nộp bài và xem điểm cùng các câu sai. Lưu lại các câu làm sai để ôn và làm lại, giao diện sáng tối.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--mut:#6b6b66;--card:#fff;--bd:#d9d9d2;--ac:#b3261e;--ok:#1b7a3d;--okbg:#e4f4e9;--no:#b3261e;--nobg:#fbe7e5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171716;--fg:#ececE6;--mut:#a0a09a;--card:#222220;--bd:#3a3a36;--ac:#ff8a80;--ok:#7fd69a;--okbg:#17301f;--no:#ff8a80;--nobg:#3a1c1a}}
+:root[data-theme="dark"]{--bg:#171716;--fg:#ececE6;--mut:#a0a09a;--card:#222220;--bd:#3a3a36;--ac:#ff8a80;--ok:#7fd69a;--okbg:#17301f;--no:#ff8a80;--nobg:#3a1c1a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 20px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px}
+label.ch{display:flex;gap:10px;align-items:center;padding:8px 0;cursor:pointer}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:10px 16px}
+button.p{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}
+.opt.sel{border-color:var(--ac);border-width:2px}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.no{background:var(--nobg);border-color:var(--no)}
+.bar{height:6px;background:var(--bd);border-radius:3px;overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--ac)}
+.row{display:flex;gap:10px;justify-content:space-between;margin-top:14px;flex-wrap:wrap}
+.q{font-weight:600;margin:6px 0 10px}.tag{color:var(--mut);font-size:13px}
+.score{font-size:42px;font-weight:700;color:var(--ac);margin:4px 0}
+.rv{border-left:4px solid var(--no);padding-left:12px;margin:14px 0}.rv b{display:block}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var D=[
+["Chương mở đầu",[
+"Đảng Cộng sản Việt Nam là:|Đại biểu trung thành lợi ích của nhân dân lao động và của cả dân tộc Việt Nam|Đại biểu trung thành cho những giai cấp tham gia cách mạng|Đại biểu trung thành lợi ích của giai cấp công nhân|Đại biểu trung thành lợi ích của giai cấp công nhân, nhân dân lao động và của cả dân tộc|3",
+"Đảng Cộng sản Việt Nam lấy chủ nghĩa Mác - Lênin và tư tưởng Hồ Chí Minh làm:|Phương hướng chiến lược|Phương châm hoạt động|Nền tảng tư tưởng, kim chỉ nam cho hành động|Mục tiêu dẫn đường|2",
+"Đâu không phải là đối tượng của khoa học Lịch sử Đảng?|Các sự kiện Lịch sử Đảng|Tái hiện tiến trình lịch sử lãnh đạo, đấu tranh của Đảng|Cương lĩnh, đường lối, chủ trương, chính sách lớn của Đảng|Làm rõ tổ chức của Đảng, công tác xây dựng Đảng|1"]],
+["Chương 1: Đảng ra đời và lãnh đạo đấu tranh giành chính quyền (1930-1945)",[
+"Thực dân Pháp tiến hành khai thác thuộc địa lần thứ nhất ở Việt Nam vào thời gian nào?|1858 - 1884|1884 - 1896|1897 - 1914|1914 - 1918|2",
+"Nội dung nào nằm trong chính sách cai trị về văn hóa của thực dân Pháp ở Việt Nam?|Chia để trị|Ngu dân|Bóc lột nhân công|Khai hóa văn minh|1",
+"Dưới chế độ thuộc địa của Pháp, giai cấp bị trị ở Việt Nam bao gồm?|Địa chủ phong kiến|Công nhân và nông dân|Công nhân, nông dân, tiểu tư sản|Công nhân, nông dân, tiểu tư sản, tư sản dân tộc, địa chủ vừa và nhỏ|3",
+"Nền kinh tế Việt Nam biến đổi như thế nào dưới chính sách cai trị của thực dân Pháp?|Đời sống nhân dân được cải thiện|Vơ vét tài nguyên|Hình thành một số ngành kinh tế mới|Khai hóa văn minh|2",
+"Duy Tân là phong trào yêu nước theo khuynh hướng nào?|Vô sản|Tư sản|Phong kiến|Cả ba phương án trên|1",
+"Trong phong trào yêu nước đầu thế kỷ XX, Phan Bội Châu đã:|Dựa vào Pháp để khôi phục Việt Nam|Dựa vào Nhật để đánh Pháp|Dựa vào các sĩ phu phong kiến để làm cách mạng|Dựa vào quân Tưởng để khôi phục chủ quyền|1",
+"Nguyễn Ái Quốc đã sáng lập ra tờ báo nào? Ở đâu?|Công nhân - Nga|Sự thật - Liên Xô|Người cùng khổ - Pháp|Người khốn khổ - Anh|2",
+"Khởi nghĩa Yên Bái của Việt Nam Quốc dân Đảng nổ ra vào thời gian nào?|2/1930|5/1930|9/1930|12/1930|0",
+"Dưới chế độ thực dân phong kiến, giai cấp nông dân Việt Nam có yêu cầu bức thiết nhất là gì?|Ruộng đất|Giải phóng giai cấp|Giải phóng dân tộc|Giảm tô, giảm tức|0",
+"Chủ trương: \"khai dân trí, chấn dân khí, hậu dân sinh\" là của ai?|Tôn Thất Thuyết|Phan Bội Châu|Phan Châu Trinh|Nguyễn Thái Học|2",
+"Ai là người khởi xướng con đường cứu nước theo khuynh hướng vô sản ở Việt Nam?|Trần Phú|Phan Bội Châu|Nguyễn Ái Quốc|Phan Châu Trinh|2",
+"Năm 1919, Nguyễn Ái Quốc đã gửi tới hội nghị Vécxay văn bản gì?|Bản \"Yêu sách 8 điểm\"|Bản án chế độ thực dân Pháp|Đường Cách Mệnh|Sách lược vắn tắt của Đảng|0",
+"Nguyễn Ái Quốc đã đọc Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và vấn đề thuộc địa vào tháng 7/1920 trên báo nào?|Người cùng khổ|Thanh niên|Đời sống công nhân|Nhân đạo|3",
+"Nguyễn Ái Quốc đã tham gia sáng lập Đảng nào?|Đảng Cộng sản Anh|Đảng Cộng sản Nga|Đảng Cộng sản Trung Quốc|Đảng Cộng sản Pháp|3",
+"Nguyễn Ái Quốc đã tìm thấy lời giải đáp về con đường giải phóng dân tộc ở văn kiện nào?|Tuyên ngôn độc lập của Mỹ|Tuyên ngôn nhân quyền và dân quyền Pháp|Tuyên ngôn của Đảng Cộng sản|Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và vấn đề thuộc địa của Lênin|3",
+"Trong xã hội Việt Nam thuộc địa nửa phong kiến tồn tại những mâu thuẫn nào?|Không có mâu thuẫn|Mâu thuẫn dân tộc|Mâu thuẫn dân chủ|Mâu thuẫn dân tộc và mâu thuẫn dân chủ|3",
+"Hoạt động nào của Nguyễn Ái Quốc nhằm chuẩn bị trực tiếp về tư tưởng cho sự ra đời của Đảng?|Thành lập Hội Việt Nam Cách mạng thanh niên|Viết báo, xuất bản sách|Mở lớp huấn luyện chính trị|Đến với chủ nghĩa Mác-Lênin|1",
+"Báo Thanh niên, cơ quan ngôn luận của Hội Việt Nam Cách mạng thanh niên xuất bản số đầu tiên vào ngày nào?|19/5/1925|21/6/1925|25/6/1925|30/6/1925|1",
+"Phương hướng chiến lược \"làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản\" được xác định trong văn kiện nào?|Cương lĩnh chính trị đầu tiên|Chính cương của Đảng Lao động Việt Nam|Chương trình hành động của Đảng Cộng sản Đông Dương|Tuyên ngôn độc lập|0",
+"Nguyễn Ái Quốc tham dự hội nghị hợp nhất các tổ chức cộng sản với tư cách nào?|Thành viên của Đông Dương Cộng sản Đảng|Thành viên của Hội Việt Nam cách mạng Thanh niên|Phái viên của Chính phủ Pháp|Phái viên của Quốc tế Cộng sản|3",
+"Hiện nay, ngày kỷ niệm thành lập Đảng Cộng sản Việt Nam là:|6.1.1930|3.2.1930|8.2.1930|24.2.1930|1",
+"Xô viết Nghệ Tĩnh là đỉnh cao của phong trào đấu tranh cách mạng của Đảng diễn ra vào thời gian nào?|1911-1914|1918-1919|1930-1931|1936-1939|2",
+"Từ ngày 14 đến 31-10-1930, Ban Chấp hành Trung ương họp Hội nghị lần thứ nhất đã quyết định đổi tên Đảng Cộng sản Việt Nam thành:|Đảng Cộng sản Việt Nam|Đảng Lao động Việt Nam|Đảng Xã hội Việt Nam|Đảng Cộng sản Đông Dương|3",
+"\"Vấn đề thổ địa là cái cốt của cách mạng tư sản dân quyền\" được nêu ra trong văn kiện nào?|Cương lĩnh tháng 2/1930|Luận cương tháng 10/1930|Chương trình hành động của Đảng Cộng sản Đông Dương|Đại hội lần thứ nhất của Đảng Cộng sản Việt Nam|1",
+"Đại hội lần thứ 1 của Đảng Cộng sản Đông Dương được tổ chức khi nào? Ở đâu?|1932 - Trung Quốc|1932 - Hà Nội|1935 - Trung Quốc|1935 - Hà Nội|2",
+"Trong giai đoạn 1936-1939, chủ trương đấu tranh của Đảng tập trung vào nhiệm vụ gì?|Giải phóng dân tộc|Bài trừ nội phản|Tiến lên chủ nghĩa xã hội|Đòi tự do dân chủ, cơm áo và hòa bình|3",
+"Ngày 22/12/1944, tổ chức nào đã ra đời và là tiền thân của Quân đội nhân dân Việt Nam ngày nay?|Đội Việt Nam tuyên truyền giải phóng quân|Đảng Dân chủ|Đảng Lập hiến|Đông Dương Cộng sản Đảng|0",
+"Chỉ thị: \"Nhật-Pháp bắn nhau và hành động của chúng ta\" của Ban thường vụ Trung ương Đảng ra đời vào ngày tháng năm nào?|12-3-1945|15-3-1945|26-3-1945|19-12-1946|0",
+"Thắng lợi của Cách mạng Tháng Tám chúng ta giành chính quyền từ:|Anh|Nhật|Nga|Pháp|1",
+"Đâu không phải nội dung trong bản Tuyên ngôn độc lập ngày 2-9-1945 của Việt Nam?|\"Một Đảng mới 15 tuổi đã lãnh đạo cách mạng thành công, đã nắm chính quyền toàn quốc\"|\"Tất cả các dân tộc trên thế giới đều sinh ra bình đẳng; dân tộc nào cũng có quyền sống, quyền sung sướng và quyền tự do\"|\"Nước Việt Nam có quyền hưởng tự do và độc lập và sự thực đã thành một nước tự do và độc lập\"|\"Toàn thể dân Việt Nam quyết đem tất cả tinh thần và lực lượng, tính mệnh và của cải để giữ vững quyền tự do và độc lập ấy\"|0"]],
+["Chương 2: Lãnh đạo hai cuộc kháng chiến, hoàn thành giải phóng dân tộc, thống nhất đất nước (1945-1975)",[
+"Thuận lợi cơ bản nhất của Việt Nam sau Cách mạng Tháng Tám năm 1945?|Nhân dân nắm chính quyền, toàn dân tin tưởng, ủng hộ Chính phủ Việt Nam Dân chủ Cộng hòa do Hồ Chí Minh làm Chủ tịch|Miền Bắc được giải phóng tạo điều kiện thuận lợi cho cách mạng cả nước|Hệ thống XHCN viện trợ cho Việt Nam|20 vạn quân Tưởng kéo vào Miền Bắc Việt Nam|0",
+"Khó khăn nghiêm trọng của cách mạng Việt Nam sau tháng Tám năm 1945 được ví như:|Thuận buồm xuôi gió|Ngàn cân treo sợi tóc|Nước sôi lửa bỏng|Điều gặp gió|1",
+"Từ cuối tháng 8/1945, quân đội của Tưởng Giới Thạch kéo vào Việt Nam để giải giáp vũ khí quân đội Nhật với âm mưu:|Diệt Cộng, cầm Hồ và phá Việt Minh|Hỗ trợ phát triển kinh tế Việt Nam|Biến Việt Nam thành thuộc địa kiểu mới|Cấu kết với Nhật cùng xâm lược Việt Nam|0",
+"Thực dân Pháp mở đầu cuộc chiến tranh xâm lược lần thứ 2 ở Việt Nam vào thời gian nào? Ở đâu?|2/9/1945 - Hà Nội|2/9/1946 - Đà Nẵng|23/9/1945 - Sài Gòn|23/9/1946 - Huế|2",
+"Ngày 3-9-1945, Chính phủ lâm thời họp phiên đầu tiên dưới sự chủ trì của Chủ tịch Hồ Chí Minh đã xác định ngay nhiệm vụ lớn trước mắt là:|Xây dựng chế độ mới|Diệt giặc đói, diệt giặc dốt và diệt giặc ngoại xâm|Phát triển kinh tế|Chống phản động thuộc địa|1",
+"Chỉ thị \"Kháng chiến kiến quốc\" của BCHTW Đảng đã đề ra mấy nội dung chủ yếu, trước mắt?|2|3|4|5|2",
+"Để đánh lạc hướng kẻ thù sau cách mạng Tháng Tám năm 1945, Đảng ta đã tuyên bố \"tự giải tán\" vào thời gian nào và lấy tên là gì?|2/9/1945 - Đảng Cộng sản Việt Nam|3/9/1945 - Đảng Lao động Việt Nam|11/11/1945 - Hội nghiên cứu chủ nghĩa Mác ở Đông Dương|25/11/1945 - Đảng Cộng sản Đông Dương|2",
+"Hiến pháp đầu tiên của nước Việt Nam Dân chủ Cộng hòa được thông qua vào thời gian nào?|12/3/1945|25/11/1945|6/3/1946|9/11/1946|3",
+"Đảng ta đã đưa ra chủ trương gì để đối phó với nạn thù trong giặc ngoài?|Kiên trì nguyên tắc thêm bạn bớt thù|Thực hiện khẩu hiệu \"Hoa - Việt thân thiện\"|Thực hiện \"Độc lập về chính trị, nhân nhượng về kinh tế\"|Cả a, b và c|3",
+"Hiệp ước Trùng Khánh được ký kết vào thời gian nào?|12/3/1945|25/11/1945|28/2/1946|6/3/1946|2",
+"Chủ tịch Hồ Chí Minh viết Lời kêu gọi toàn quốc kháng chiến vào thời gian nào? Ở đâu?|19/12/1945, Pác Bó - Cao Bằng|20/12/1945, Đình Bảng - Bắc Ninh|20/12/1946, Chiêm Hóa - Tuyên Quang|19/12/1946, Vạn Phúc - Hà Đông|3",
+"Đồng chí Võ Nguyên Giáp được phong hàm Đại tướng vào thời gian nào?|Năm 1948|Năm 1947|Năm 1950|Năm 1954|0",
+"Văn kiện nào không hợp thành đường lối của Đảng trong cuộc kháng chiến chống thực dân Pháp xâm lược (1946 - 1950)?|Lời kêu gọi toàn quốc kháng chiến|Chương trình hành động|Chỉ thị Hòa để tiến|Tác phẩm Kháng chiến nhất định thắng lợi|2",
+"Nội dung phương châm kháng chiến chống thực dân Pháp của Đảng trong những năm 1945-1947?|Dựa trên sức mạnh toàn dân|Tiến hành kháng chiến toàn dân, toàn diện, lâu dài|Dựa vào sức mình là chính|Cả a, b và c|3",
+"Đại hội đại biểu toàn quốc lần thứ 2 của Đảng (2/1951) được tổ chức tại:|Ma Cao - Trung Quốc|Tứ Sơn - Bắc Ninh|Chiêm Hóa - Tuyên Quang|Pác Bó - Cao Bằng|2",
+"Chiến dịch Điện Biên Phủ kết thúc thắng lợi, buộc thực dân Pháp phải ngồi vào bàn đàm phán đi đến ký kết Hiệp định nào? Thời gian?|Hiệp định Trùng Khánh - 28/2/1946|Hiệp định Sơ bộ - 6/3/1946|Hiệp định Pari 27/1/1954|Hiệp định Giơnevơ - 21/7/1954|3",
+"Phương châm nào mà Đảng ta không thực hiện trong Chiến dịch Điện Biên Phủ năm 1954?|Đánh chắc, tiến chắc|\"Đánh chắc, tiến chắc\", \"đánh chắc thắng\"|Đánh chắc thắng|Vừa đánh vừa đàm|3",
+"Đâu không phải là thuận lợi của cách mạng Việt Nam sau tháng 7/1954?|Hệ thống XHCN tiếp tục lớn mạnh về các mặt kinh tế, quân sự, khoa học kỹ thuật|Miền Bắc được hoàn toàn giải phóng, làm căn cứ địa, hậu phương cho cả nước|Đất nước bị chia cắt làm 2 miền với hai chế độ chính trị khác nhau|Phong trào giải phóng dân tộc tiếp tục phát triển mạnh|2",
+"Nghị quyết Bộ Chính trị (9-1954) đề ra nhiệm vụ chủ yếu trước mắt của miền Bắc là:|Tiến hành cách mạng xã hội chủ nghĩa|Giải phóng miền Nam khỏi ách thống trị của đế quốc Mỹ và tay sai|Đẩy mạnh cách mạng xã hội chủ nghĩa|Hàn gắn vết thương chiến tranh, phục hồi kinh tế quốc dân|3",
+"Chiến lược \"Chiến tranh cục bộ\" được đế quốc Mỹ triển khai ở miền Nam Việt Nam vào giai đoạn:|1954 - 1960|1961 - 1965|1965 - 1968|1969 - 1975|2",
+"Điểm mới nổi bật của Nghị quyết Trung ương 15 (1/1959) là:|Sử dụng bạo lực cách mạng, kết hợp đấu tranh chính trị với đấu tranh quân sự|Vấn đề hợp tác hóa nông nghiệp|Sửa sai trong cải cách ruộng đất|Hàn gắn vết thương chiến tranh, khôi phục kinh tế|0",
+"Đại hội Đảng toàn quốc lần thứ III (9/1960) đề ra hai nhiệm vụ chiến lược của cách mạng cả nước, đó là:|Một là, đẩy mạnh cách mạng dân chủ nhân dân ở miền Nam. Hai là, hoàn thành cách mạng XHCN ở miền Bắc|Một là, tiến hành cách mạng XHCN ở miền Bắc. Hai là, giải phóng miền Nam khỏi ách thống trị của đế quốc Mỹ và tay sai|Một là, đưa miền Bắc đi lên xây dựng CNXH. Hai là, đánh cho Mỹ cút, đánh cho ngụy nhào|Một là, đẩy mạnh cách mạng XHCN ở miền Bắc. Hai là, tiến hành cách mạng dân tộc dân chủ nhân dân ở miền Nam bằng bạo lực|1",
+"Ngày 20-12-1960, tổ chức chính trị nào được thành lập để tập hợp rộng rãi quần chúng, đoàn kết nhân dân đấu tranh ở Miền Nam?|Mặt trận Dân tộc giải phóng miền Nam Việt Nam|Mặt trận Việt Minh|Mặt trận Dân chủ Đông Dương|Mặt trận Liên Minh|0",
+"Ở miền Nam, từ 1961, đế quốc Mỹ đã chuyển sang chiến lược chiến tranh nào?|Việt Nam hóa chiến tranh|Chiến lược đặc biệt|Chiến lược cục bộ|Chiến lược \"tìm diệt\" quân giải phóng|1",
+"Nghị quyết Bộ Chính trị tháng 1-1961 và tháng 2-1962 đã quyết định chuyển cuộc đấu tranh của nhân dân miền Nam là:|Đưa đấu tranh vũ trang phát triển lên song song với đấu tranh chính trị|Xây dựng bước đầu cơ sở vật chất-kỹ thuật của CNXH|Thực hiện một bước công nghiệp hóa XHCN|Hoàn thành công cuộc cải tạo XHCN|0",
+"Hội nghị BCH Trung ương Đảng lần thứ 11 (3/1965) và lần thứ 12 (12/1965), đã xác định vai trò của cách mạng dân tộc dân chủ nhân dân ở miền Nam là:|Quyết định nhất|Quyết định trực tiếp|Hậu phương lớn|Tiền tuyến lớn|1",
+"Trung ương Đảng quyết định phát động cuộc kháng chiến chống Mỹ, cứu nước là nhiệm vụ thiêng liêng của cả dân tộc từ Nam chí Bắc được đề ra ở:|Hội nghị Ban chấp hành Trung ương lần thứ 15 (1/1959)|Đại hội Đảng toàn quốc lần thứ III (9/1960)|Hội nghị BCH Trung ương Đảng lần thứ 11 (3/1965) và lần thứ 12 (12/1965)|Đại hội Đảng toàn quốc lần thứ IV (1976)|2",
+"Tên gọi của \"Hiệp định về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam\" ngày 27-1-1973 là:|Hiệp định Pari|Hiệp định Giơnevơ|Hiệp định Sơ bộ|Hiệp định Pa-to-nốt|0",
+"Chiến thắng lịch sử Điện Biên Phủ trên không diễn ra năm nào? Ở đâu?|1970 - Hải Phòng|1971 - Bắc Ninh|1972 - Hà Nội|1975 - Sài Gòn|2",
+"Thắng lợi cuộc kháng chiến chống Mỹ, cứu nước (1954-1975) đã kết thúc trọn vẹn quá trình lịch sử nào?|20 năm kháng chiến chống Mỹ, cứu nước|30 năm chiến tranh cách mạng|Cách mạng dân tộc dân chủ nhân dân ở miền Nam|Cách mạng xã hội chủ nghĩa ở miền Bắc|1"]],
+["Chương 3: Lãnh đạo cả nước quá độ lên CNXH và tiến hành công cuộc đổi mới (1975 đến nay)",[
+"Ngày 25/4/1976, ở Việt Nam đã diễn ra hoạt động quan trọng nào?|Chiến dịch Hồ Chí Minh|Tổng tuyển cử bầu Quốc hội chung của nước Việt Nam thống nhất|Chiến dịch \"Điện Biên Phủ trên không\"|Hội nghị Hiệp thương 2 miền Bắc - Nam|1",
+"Đại hội đại biểu toàn quốc lần thứ IV của Đảng đã khẳng định:|Ưu tiên công nghiệp nhẹ|Kết hợp công nghiệp và nông nghiệp một cách hợp lý|Coi nông nghiệp là mặt trận hàng đầu|Ưu tiên công nghiệp nặng một cách hợp lý|3",
+"Chỉ thị số 100-CT/TW (1-1981) của Ban Bí thư có nội dung về:|Khắc phục những khuyết điểm, sai lầm trong quản lý kinh tế|Khoán sản phẩm đến nhóm và người lao động trong các hợp tác xã nông nghiệp|Là bước đột phá đầu tiên đổi mới kinh tế của Đảng|Quyền chủ động sản xuất kinh doanh và quyền tự chủ về tài chính của các xí nghiệp quốc doanh|1",
+"Quyết định số 25-CP (1-1981) đề cập đến:|Về việc mở rộng hình thức trả lương khoán, lương sản phẩm|Khoán sản phẩm đến nhóm và người lao động trong các hợp tác xã nông nghiệp|Là bước đột phá đầu tiên đổi mới kinh tế của Đảng|Về quyền chủ động sản xuất kinh doanh và quyền tự chủ về tài chính của các xí nghiệp quốc doanh|3",
+"Đại hội nào khẳng định nước ta đang ở \"chặng đường đầu tiên của thời kỳ quá độ lên chủ nghĩa xã hội\"?|Đại hội IV|Đại hội V|Đại hội VI|Đại hội VII|1",
+"Đại hội V của Đảng (3/1982) đã xác định nội dung cốt lõi của chặng đường đầu tiên là gì?|Tập trung phát triển công nghiệp nặng với quy mô lớn|Phát triển nông nghiệp, coi nông nghiệp là mặt trận hàng đầu|Đổi mới văn hóa toàn diện|Xóa bỏ hoàn toàn các thành phần kinh tế tư nhân|1",
+"Hội nghị Bộ Chính trị khoá V (8/1986) được coi là:|Xác định được nhiệm vụ của chặng đường đầu tiên|Bước đột phá thứ hai trong quá trình tìm tòi, đổi mới kinh tế của Đảng|Đề ra nhiệm vụ khoán sản phẩm đến nhóm và người lao động|Bước đột phá thứ ba về đổi mới kinh tế của Đảng|1",
+"Chương trình kinh tế trọng điểm được Đại hội VI khẳng định là:|Nông nghiệp, công nghiệp, thủ công nghiệp|Lương thực thực phẩm, hàng tiêu dùng và hàng xuất khẩu|Hàng tiêu dùng và hàng xuất khẩu|Công nghiệp nặng, công nghiệp nhẹ và xuất khẩu|1",
+"Lần đầu tiên Luật Đầu tư nước ngoài tại Việt Nam được thông qua, có hiệu lực vào năm nào?|1986|1987|1988|1989|1",
+"Cương lĩnh năm 1991 đã đề ra mấy đặc trưng của chủ nghĩa xã hội mà nhân dân ta đang xây dựng?|4 đặc trưng|5 đặc trưng|6 đặc trưng|7 đặc trưng|2",
+"Đại hội VII xác định phương châm đối ngoại là:|Việt Nam muốn là bạn, là đối tác tin cậy của các nước trong cộng đồng quốc tế, phấn đấu vì hòa bình, độc lập và phát triển|Việt Nam sẵn sàng là bạn, là đối tác tin cậy của các nước trong cộng đồng quốc tế, phấn đấu vì hòa bình, độc lập và phát triển|Việt Nam là bạn, là đối tác tin cậy của các nước trong cộng đồng quốc tế|Việt Nam tích cực hoạt động đối ngoại, hội nhập toàn diện|0",
+"Mục tiêu tổng quát: \"Đến năm 2000 nước ta ra khỏi khủng hoảng, ổn định tình hình kinh tế - xã hội, phấn đấu vượt qua tình trạng nước nghèo kém phát triển\" được xác định tại Đại hội nào của Đảng?|Đại hội VI|Đại hội VII|Đại hội VIII|Đại hội IX|1",
+"Nguy cơ nào sau đây được Hội nghị đại biểu toàn quốc giữa nhiệm kỳ (1994) chỉ ra?|Nguy cơ tụt hậu xa hơn về kinh tế|Nguy cơ về chiến tranh|Nguy cơ về nạn đói|Nguy cơ về ô nhiễm môi trường|0",
+"Đại hội VIII của Đảng khẳng định nước ta chuyển sang thời kỳ:|Đẩy mạnh kinh tế tri thức|Đẩy mạnh tăng trưởng kinh tế|Đẩy mạnh công nghiệp hóa, hiện đại hóa đất nước|Đẩy mạnh hợp tác toàn diện với các nước trên thế giới|2",
+"Đại hội lần thứ IX của Đảng (2001) đã xác định mô hình kinh tế tổng quát của nước ta trong thời kỳ quá độ lên CNXH là?|Kinh tế thị trường tự do|Kinh tế thị trường hỗn hợp|Kinh tế thị trường định hướng XHCN|Kinh tế kế hoạch hóa tập trung quan liêu bao cấp|2",
+"Quan điểm mới nổi bật của Đại hội X là:|Cho phép đảng viên làm kinh tế tư nhân, kể cả tư bản tư nhân|Khoán sản phẩm đến nhóm và người lao động trong các hợp tác xã nông nghiệp|Coi nông nghiệp là mặt trận hàng đầu|Khẳng định nước ta đang ở chặng đường đầu tiên của thời kỳ quá độ lên CNXH|0",
+"Việt Nam chính thức thiết lập quan hệ ngoại giao với Hoa Kỳ vào thời gian nào?|7/1994|7/1995|7/1996|7/1997|1",
+"Đại hội X của Đảng họp vào năm?|2013|2014|2015|2006|3",
+"Động lực chủ yếu để phát triển đất nước được Đảng xác định tại Đại hội IX là:|Đại đoàn kết toàn dân trên cơ sở liên minh công - nông - trí|Hội nhập quốc tế sâu rộng|Tạo ra các đột phá chiến lược|Dựa vào kinh tế số|0",
+"Một trong những đặc trưng của Nhà nước pháp quyền XHCN Việt Nam được Cương lĩnh năm 2011 xác định là:|Nhà nước ta là nhà nước pháp quyền XHCN của nhân dân, do nhân dân, vì nhân dân|Nhà nước ta là nhà nước pháp quyền XHCN thực hiện bình đẳng xã hội|Nhà nước ta là nhà nước pháp quyền XHCN thực hiện phân công trong quản lý xã hội|Nhà nước ta là nhà nước pháp quyền XHCN thực hiện tất cả quyền lực thuộc về giai cấp công nhân và nông dân|0",
+"Đại hội Đại biểu lần thứ XIV của Đảng đã bầu ai làm Tổng bí thư?|Nông Đức Mạnh|Tô Lâm|Đỗ Mười|Nguyễn Phú Trọng|1",
+"Chiến lược phát triển kinh tế-xã hội 2011-2020 nhấn mạnh mấy đột phá chiến lược ở Việt Nam?|3|4|5|6|0",
+"Đại hội lần thứ XIII của Đảng (2021) xác định chủ đề là:|Dân giàu, nước mạnh, xã hội dân chủ, công bằng, văn minh|Đoàn kết, dân chủ, kỷ cương, sáng tạo, phát triển|Đoàn kết, dân chủ, công bằng, văn minh, phát triển|Đoàn kết, dân chủ, kỷ cương, đổi mới|1",
+"Việt Nam được bầu làm Ủy viên không thường trực Hội đồng Bảo an nhiệm kỳ 2020-2021 vào thời gian nào?|7-6-2019|7-6-2018|7-6-2017|7-6-2016|0",
+"Chiến lược phát triển bền vững kinh tế biển Việt Nam đến năm 2030, tầm nhìn đến năm 2045 được Đảng đề ra vào thời gian nào?|6/2018|8/2018|10/2018|12/2018|2",
+"Trong nhiệm kỳ, Đại hội XIII của Đảng xác định mấy nhiệm vụ trọng tâm?|5|6|7|8|1",
+"Bài học lớn về sự lãnh đạo của Đảng là:|Nắm vững ngọn cờ độc lập dân tộc và CNXH|Sự nghiệp cách mạng là của nhân dân, do nhân dân và vì nhân dân|Không ngừng củng cố, tăng cường đoàn kết, đoàn kết toàn Đảng, đoàn kết toàn dân, đoàn kết dân tộc, đoàn kết quốc tế|Tất cả đáp án trên|3",
+"Theo Đại hội XIV của Đảng, Việt Nam hiện bước vào kỷ nguyên:|Kỷ nguyên vươn mình của dân tộc|Kỷ nguyên độc lập, tự do|Kỷ nguyên xây dựng chủ nghĩa xã hội|Kỷ nguyên xây dựng thống nhất đất nước|0",
+"Nghị quyết số 57-NQ/TW, ngày 22/12/2024 của Bộ Chính trị định hướng về:|Đột phá phát triển Kinh tế nhà nước|Đột phá phát triển Kinh tế tư nhân|Đột phá phát triển Hội nhập quốc tế|Đột phá phát triển khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số quốc gia|3",
+"Đại hội XIV của Đảng đã xác định mục tiêu đến năm 2045 Việt Nam trở thành:|Nước phát triển, thu nhập cao|Nước phát triển, thu nhập trung bình|Nước đang phát triển, thu nhập ổn định|Nước phát triển, thu nhập ổn định|0"]]
+];
+var $=function(s){return document.querySelector(s)},app=$("#app"),L="ABCD",Q=[],A=[],i=0,done=false,instant=false;
+var RW=[];
+function gw(){try{return JSON.parse(localStorage.getItem("lsd_wrong")||"{}")}catch(e){return {}}}
+function sw(o){try{localStorage.setItem("lsd_wrong",JSON.stringify(o))}catch(e){}}
+function wrongBtn(){var n=Object.keys(gw()).length;if(!n)return '<p class="tag" style="margin-top:16px">Chưa có câu sai nào được lưu. Các câu bạn làm sai sẽ tự động lưu ở đây.</p>';return '<div class="card" style="margin-top:16px"><b>Câu đã làm sai: '+n+'</b><p class="sub" style="margin:4px 0 12px">Làm đúng một câu thì câu đó tự rời khỏi danh sách.</p><div class="row" style="margin-top:0"><button class="p" onclick="startWrong()">Ôn lại '+n+' câu sai</button><button onclick="clearWrong()">Xóa danh sách</button></div></div>'}
+function clearWrong(){if(confirm("Xóa toàn bộ danh sách câu sai đã lưu?")){sw({});home()}}
+function startWrong(){var w=gw();Q=[];D.forEach(function(c,k){c[1].forEach(function(r,j){if(w[k+"-"+j]){var p=r.split("|");Q.push({id:k+"-"+j,q:p[0],o:p.slice(1,5),a:+p[5],c:c[0].split(":")[0]})}})});if(!Q.length)return;if($("#sh").checked)for(var k=Q.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=Q[k];Q[k]=Q[j];Q[j]=t}instant=$("#ins").checked;A=Q.map(function(){return -1});i=0;done=false;show()}
+function retryWrong(){Q=RW.map(function(k){return Q[k]});A=Q.map(function(){return -1});i=0;show()}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function home(){
+ var h='<h1>Thi trắc nghiệm Lịch sử Đảng</h1><p class="sub">'+D.reduce(function(n,c){return n+c[1].length},0)+' câu hỏi · chọn chương, làm bài, nộp bài để xem điểm.</p><div class="card"><b>Chọn chương</b>';
+ D.forEach(function(c,k){h+='<label class="ch"><input type="checkbox" class="cc" value="'+k+'" checked> <span>'+esc(c[0])+' <span class="tag">('+c[1].length+' câu)</span></span></label>'});
+ h+='<hr style="border:0;border-top:1px solid var(--bd)"><label class="ch"><input type="checkbox" id="sh" checked> Trộn thứ tự câu hỏi</label><label class="ch"><input type="checkbox" id="ins"> Hiện đáp án đúng ngay sau mỗi câu</label><label class="ch">Số câu tối đa: <input type="number" id="nq" min="1" value="" placeholder="tất cả" style="width:90px;margin-left:8px;padding:6px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--fg)"></label></div><button class="p" onclick="start()">Bắt đầu thi</button>'+wrongBtn();
+ app.innerHTML=h}
+function start(){
+ var ch=[].slice.call(document.querySelectorAll(".cc:checked")).map(function(x){return +x.value});
+ if(!ch.length){alert("Hãy chọn ít nhất một chương");return}
+ Q=[];ch.forEach(function(k){D[k][1].forEach(function(r,j){var p=r.split("|");Q.push({id:k+"-"+j,q:p[0],o:p.slice(1,5),a:+p[5],c:D[k][0].split(":")[0]})})});
+ if($("#sh").checked)for(var k=Q.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=Q[k];Q[k]=Q[j];Q[j]=t}
+ var n=parseInt($("#nq").value);if(n>0)Q=Q.slice(0,n);
+ instant=$("#ins").checked;A=Q.map(function(){return -1});i=0;done=false;show()}
+function show(){
+ var q=Q[i],lock=instant&&A[i]>=0;
+ var h='<div class="bar"><i style="width:'+((i+1)/Q.length*100)+'%"></i></div><div class="tag">Câu '+(i+1)+'/'+Q.length+' · '+esc(q.c)+'</div><div class="card"><div class="q">'+esc(q.q)+'</div>';
+ q.o.forEach(function(t,k){var c="opt";if(lock){if(k==q.a)c+=" ok";else if(k==A[i])c+=" no"}else if(A[i]==k)c+=" sel";h+='<button class="'+c+'" '+(lock?"disabled":"")+' onclick="pick('+k+')"><b>'+L[k]+'.</b> '+esc(t)+'</button>'});
+ h+='</div><div class="row"><button onclick="go(-1)" '+(i?"":"disabled")+'>← Trước</button>';
+ var ans=A.filter(function(x){return x>=0}).length;
+ h+=i<Q.length-1?'<button class="p" onclick="go(1)">Sau →</button>':'<button class="p" onclick="submit()">Nộp bài ('+ans+'/'+Q.length+')</button>';
+ h+='</div><p class="tag" style="margin-top:16px">Đã trả lời '+ans+'/'+Q.length+(i<Q.length-1?' · <a href="#" onclick="submit();return false" style="color:var(--ac)">Nộp bài sớm</a>':'')+'</p>';
+ app.innerHTML=h;window.scrollTo(0,0)}
+var T;
+function pick(k){if(instant&&A[i]>=0)return;A[i]=k;show();clearTimeout(T);if(i<Q.length-1){var cur=i;T=setTimeout(function(){if(i==cur){i++;show()}},instant?1300:350)}}
+function go(d){clearTimeout(T);i+=d;show()}
+function submit(){
+ var un=A.filter(function(x){return x<0}).length;
+ if(un&&!confirm("Còn "+un+" câu chưa trả lời. Vẫn nộp bài?"))return;
+ var ok=0,w=[],st=gw();Q.forEach(function(q,k){if(A[k]==q.a){ok++;delete st[q.id]}else{w.push(k);if(A[k]>=0)st[q.id]=1}});sw(st);RW=w;
+ var pc=Math.round(ok/Q.length*100),sc=(ok/Q.length*10).toFixed(2);
+ var h='<h1>Kết quả</h1><div class="card"><div class="score">'+sc+'/10</div><div>Đúng <b>'+ok+'</b>/'+Q.length+' câu ('+pc+'%) · Sai/bỏ trống: '+w.length+'</div></div>';
+ if(w.length){h+='<h2 style="font-size:18px">Các câu cần xem lại</h2>';w.forEach(function(k){var q=Q[k];h+='<div class="rv"><b>'+esc(q.q)+'</b>Bạn chọn: '+(A[k]>=0?L[A[k]]+'. '+esc(q.o[A[k]]):'(bỏ trống)')+'<br><span style="color:var(--ok)">Đúng: '+L[q.a]+'. '+esc(q.o[q.a])+'</span></div>'})}
+ else h+='<p>Tuyệt vời, bạn đúng toàn bộ!</p>';
+ h+='<div class="row"><button onclick="home()">Về trang chọn chương</button><button onclick="start2()">Làm lại toàn bộ</button>'+(w.length?'<button class="p" onclick="retryWrong()">Làm lại '+w.length+' câu sai</button>':'')+'</div><p class="tag">Các câu sai đã được lưu trên thiết bị này. Bạn có thể ôn lại từ trang chọn chương.</p>';
+ app.innerHTML=h;window.scrollTo(0,0)}
+function start2(){A=Q.map(function(){return -1});i=0;show()}
+home();
+</script>
+</body>
+</html>
